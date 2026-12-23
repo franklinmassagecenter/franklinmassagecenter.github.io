@@ -47,15 +47,11 @@
   .services-jump li:hover {
     border-left-color: var(--color-blue);
   }
-
-  .services-jump .services-jump__prices {
-    margin-top: var(--space-3);
-    border-left-color: var(--color-orange);
-  }
 }
 
-.services-jump .services-jump__prices {
-  font-weight: 600;
+.services-prices-link {
+  width: 100%;
+  margin-top: var(--space-5);
 }
 
 .services {

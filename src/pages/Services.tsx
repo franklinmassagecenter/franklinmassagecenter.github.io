@@ -437,10 +437,10 @@ export function Services() {
                 <a href={`#${s.therapy}`}>{s.title}</a>
               </li>
             ))}
-            <li className="services-jump__prices">
-              <a href="#prices">Prices &amp; packages</a>
-            </li>
           </ul>
+          <a className="btn btn--secondary services-prices-link" href="#prices">
+            Prices &amp; packages
+          </a>
         </nav>
 
         <div>
