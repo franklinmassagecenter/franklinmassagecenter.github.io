@@ -20,7 +20,7 @@ export function MeetYourTherapist() {
               {therapist.bio.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
-              <ul className="chip-list" aria-label="Therapies">
+              <ul className="term-list" aria-label="Therapies">
                 {[...therapist.therapies].sort().map((t) => (
                   <li key={t}>{t}</li>
                 ))}

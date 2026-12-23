@@ -29,7 +29,7 @@ export function Services() {
           our receptionist about availability for specific treatment styles. Click below to read
           descriptions of each modality!
         </p>
-        <ul className="chip-list" aria-label="Modalities">
+        <ul className="term-list" aria-label="Modalities">
           {modalities.map((m) => (
             <li key={m}>{m}</li>
           ))}

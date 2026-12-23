@@ -358,7 +358,7 @@ export function ServicesMassage() {
       <div className="services-layout">
         <nav className="services-layout__nav" aria-labelledby="services-nav-heading">
           <h2 id="services-nav-heading">On this page</h2>
-          <ul className="chip-list services-jump">
+          <ul className="term-list services-jump">
             {visibleServices.map((s) => (
               <li key={s.therapy}>
                 <a href={`#${s.therapy}`}>{s.title}</a>

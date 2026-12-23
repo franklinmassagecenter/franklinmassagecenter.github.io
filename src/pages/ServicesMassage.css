@@ -24,18 +24,19 @@
     top: calc(var(--header-height) + var(--space-5));
   }
 
-  /* On desktop the jump links become a plain vertical list. */
+  /* On desktop the jump links become a single column with a rail. */
   .services-jump {
-    flex-direction: column;
-    gap: 0;
+    columns: 1;
   }
 
   .services-jump li {
     padding: 0;
     border: 0;
     border-left: 2px solid var(--color-line);
-    border-radius: 0;
-    background: none;
+  }
+
+  .services-jump li::before {
+    display: none;
   }
 
   .services-jump a {
@@ -54,7 +55,6 @@
 }
 
 .services-jump .services-jump__prices {
-  border-color: var(--color-orange);
   font-weight: 600;
 }
 
