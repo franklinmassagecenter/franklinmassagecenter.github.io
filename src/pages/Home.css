@@ -1,0 +1,16 @@
+#awards {
+  display: flex;
+  gap: 40px;
+  padding: 10px 100px;
+  align-items: center;
+}
+
+div#awards > img {
+  width: 70px;
+  flex: 1;
+  height: 100%;
+}
+
+.intro p:not(:last-child) {
+  margin-bottom: 20px;
+}

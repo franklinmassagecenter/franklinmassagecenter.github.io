@@ -1,0 +1,33 @@
+.partners-intro {
+  text-indent: 20px;
+  padding: 0 15px 20px 15px;
+}
+.partner {
+  padding: 30px 50px;
+  background-color: white;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+}
+.partner:last-of-type {
+  border: none !important;
+  margin-bottom: 0px;
+}
+.partnerLogo {
+  height: 120px;
+  width: 120px;
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+  border-radius: 10px;
+}
+.partnerLink {
+  line-height: 30px;
+  font-size: 23px;
+  margin-left: 50px;
+}
+.partnerLink a {
+  color: #444;
+}

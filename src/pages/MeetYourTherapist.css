@@ -1,0 +1,4 @@
+.ui-accordion-content > p:not(:last-child) {
+  margin-bottom: 10px;
+  text-indent: 30px;
+}

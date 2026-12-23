@@ -1,0 +1,7 @@
+dist
+dist-ssr
+public
+package-lock.json
+# Legacy theme CSS kept as-is until the redesign.
+src/styles/theme
+src/styles/jquery-ui
