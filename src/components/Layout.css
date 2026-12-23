@@ -83,7 +83,7 @@
 }
 
 /* Small and medium screens: the nav is a dropdown panel under the header. */
-@media (max-width: 67.99rem) {
+@media (max-width: 71.99rem) {
   .site-nav {
     position: absolute;
     inset: 100% 0 auto;
@@ -119,7 +119,7 @@
   }
 }
 
-@media (min-width: 68rem) {
+@media (min-width: 72rem) {
   .site-header__toggle {
     display: none;
   }

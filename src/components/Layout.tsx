@@ -16,7 +16,7 @@ const navItems = [
   { href: "/", label: "Home" },
   { href: "/why-massage-therapy", label: "Why Massage Therapy" },
   { href: "/meet-your-therapist", label: "Meet Your Therapist" },
-  { href: "/services", label: "Services" },
+  { href: "/services", label: "Services & Pricing" },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/partners", label: "Partners" },
   { href: "/contact", label: "Contact" },
