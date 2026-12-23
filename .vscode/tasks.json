@@ -2,12 +2,19 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "serve site",
-      "type": "shell",
-      "command": "npm run dev",
+      "label": "build site",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "preview site",
+      "type": "npm",
+      "script": "preview",
+      "dependsOn": "build site",
       "isBackground": true,
       "problemMatcher": {
-        "owner": "serve",
+        "owner": "vite",
         "pattern": { "regexp": "^__never_matches__$" },
         "background": {
           "activesBegin": true,
@@ -17,19 +24,47 @@
       }
     },
     {
-      "label": "stop serve site",
+      "label": "dev site",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": {
+          "activesBegin": true,
+          "beginsPattern": ".",
+          "endsPattern": "Local:"
+        }
+      }
+    },
+    {
+      "label": "stop preview site",
       "type": "shell",
-      "command": "echo ${input:terminateServe}",
+      "command": "echo ${input:terminatePreview}",
+      "presentation": { "reveal": "never" },
+      "problemMatcher": []
+    },
+    {
+      "label": "stop dev site",
+      "type": "shell",
+      "command": "echo ${input:terminateDev}",
       "presentation": { "reveal": "never" },
       "problemMatcher": []
     }
   ],
   "inputs": [
     {
-      "id": "terminateServe",
+      "id": "terminatePreview",
       "type": "command",
       "command": "workbench.action.tasks.terminate",
-      "args": "serve site"
+      "args": "preview site"
+    },
+    {
+      "id": "terminateDev",
+      "type": "command",
+      "command": "workbench.action.tasks.terminate",
+      "args": "dev site"
     }
   ]
 }

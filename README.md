@@ -18,8 +18,12 @@ npm run lint
 npm run format     # Prettier
 ```
 
-In VS Code, the **Run site in integrated browser** debug profile starts the dev server and opens it in the integrated
-browser; stopping the debug session stops the server.
+In VS Code, two debug profiles open the site in the integrated browser and stop the server when the
+debug session ends:
+
+- **Build and run site in integrated browser**: runs `npm run build`, then serves `dist/` with
+  `npm run preview`. This is exactly what gets deployed.
+- **Run dev server (hot reload) in integrated browser**: runs `npm run dev` for live editing.
 
 ## Layout
 
