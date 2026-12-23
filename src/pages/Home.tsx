@@ -88,8 +88,8 @@ export function Home() {
             Award-winning care
           </h2>
           <p className="home-awards__lead">
-            Our dedication to clinical excellence and compassionate service has earned us Nashville
-            Fit Magazine&apos;s Best of 2017, 2020, and 2022, and Sizzle Awards in 2021 and 2022.
+            Our dedication to excellence and compassionate service has earned us Nashville Fit
+            Magazine&apos;s Best of 2017, 2020, and 2022, and Sizzle Awards in 2021 and 2022.
           </p>
           <ul className="home-awards__list">
             {awards.map((award) => (
