@@ -417,7 +417,9 @@ const services: Service[] = [
   },
 ];
 
-const visibleServices = services.filter((s) => !s.hidden);
+const visibleServices = services
+  .filter((s) => !s.hidden)
+  .sort((a, b) => a.title.localeCompare(b.title));
 
 export function ServicesMassage() {
   return (

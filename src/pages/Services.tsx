@@ -30,7 +30,7 @@ export function Services() {
           descriptions of each modality!
         </p>
         <ul className="term-list" aria-label="Modalities">
-          {modalities.map((m) => (
+          {[...modalities].sort().map((m) => (
             <li key={m}>{m}</li>
           ))}
         </ul>
