@@ -45,4 +45,10 @@ for (const page of renderPages()) {
   console.log(`prerendered ${page.file}`);
 }
 
+// Cloudflare Pages (used only for review previews) sets CF_PAGES; keep those copies out of search results.
+if (process.env.CF_PAGES) {
+  await writeFile(join(distDir, "_headers"), "/*\n  X-Robots-Tag: noindex\n");
+  console.log("wrote _headers (noindex) for Cloudflare Pages preview");
+}
+
 await rm(ssrDir, { recursive: true, force: true });

@@ -44,3 +44,14 @@ Each page is written as `dist/<name>.html`, which GitHub Pages serves at the ext
 
 `.github/workflows/deploy.yml` builds, tests and deploys `main` to GitHub Pages. The repository's
 **Settings → Pages → Source** must be set to **GitHub Actions**.
+
+## Review previews
+
+Cloudflare Pages builds every branch and pull request so reviewers can open changes on their own
+devices. Production stays on GitHub Pages; Cloudflare is used only for previews.
+
+- Each PR gets a preview link, posted on the PR by the Cloudflare bot.
+- Each branch also gets a stable link, `https://<branch>.<project>.pages.dev`, that always shows the
+  branch's latest push. This is useful for a long-running redesign branch.
+- Preview builds send `X-Robots-Tag: noindex` (written by `scripts/prerender.ts` when `CF_PAGES` is
+  set), and canonical tags point at franklinmassagecenter.com, so previews stay out of search results.
