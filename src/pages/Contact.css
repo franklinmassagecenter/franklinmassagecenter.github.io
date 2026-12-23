@@ -1,0 +1,7 @@
+/*
+ * The old XHTML doctype rendered in "almost standards" mode, which didn't reserve descender space
+ * under inline replaced elements. This keeps the same spacing under the map in standards mode.
+ */
+.contact-map {
+  vertical-align: bottom;
+}

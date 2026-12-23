@@ -4,10 +4,18 @@
     {
       "type": "editor-browser",
       "request": "launch",
-      "name": "Run site in integrated browser",
+      "name": "Build and run site in integrated browser",
       "url": "http://localhost:5055",
-      "preLaunchTask": "serve site",
-      "postDebugTask": "stop serve site"
+      "preLaunchTask": "preview site",
+      "postDebugTask": "stop preview site"
+    },
+    {
+      "type": "editor-browser",
+      "request": "launch",
+      "name": "Run dev server (hot reload) in integrated browser",
+      "url": "http://localhost:5055",
+      "preLaunchTask": "dev site",
+      "postDebugTask": "stop dev site"
     }
   ]
 }
