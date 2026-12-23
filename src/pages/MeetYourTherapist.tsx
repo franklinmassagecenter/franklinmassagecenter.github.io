@@ -1,28 +1,34 @@
-import { Accordion } from "../components/Accordion.tsx";
+import { ChevronIcon } from "../components/Icons.tsx";
 import { InteriorPage } from "../components/InteriorPage.tsx";
 import { sortForDisplay, therapists } from "../data/therapists.ts";
 import "./MeetYourTherapist.css";
 
 export function MeetYourTherapist() {
-  const items = sortForDisplay(therapists).map((therapist) => ({
-    key: therapist.name,
-    header: therapist.name.toUpperCase(),
-    content: (
-      <>
-        {therapist.bio.map((paragraph, i) => (
-          <p key={i}>{paragraph}</p>
-        ))}
-        <p>
-          <b>Therapies: </b>
-          {[...therapist.therapies].sort().join(", ")}
-        </p>
-      </>
-    ),
-  }));
-
   return (
-    <InteriorPage heading="Meet Your Therapist" postId={138}>
-      <Accordion id="therapists" items={items} collapsible />
+    <InteriorPage
+      heading="Meet Your Therapist"
+      intro="Our Licensed Massage Therapists each specialize in a different combination of modalities. Tap a name to read more."
+    >
+      <div className="therapists">
+        {sortForDisplay(therapists).map((therapist, index) => (
+          <details key={therapist.name} className="card therapist" open={index === 0}>
+            <summary>
+              <span>{therapist.name}</span>
+              <ChevronIcon />
+            </summary>
+            <div className="therapist__body prose">
+              {therapist.bio.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+              <ul className="chip-list" aria-label="Therapies">
+                {[...therapist.therapies].sort().map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
     </InteriorPage>
   );
 }

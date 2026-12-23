@@ -27,13 +27,18 @@ debug session ends:
 
 ## Layout
 
-- `src/routes.ts`: page registry (URL, title, legacy body class). Add new pages here.
+- `src/routes.ts`: page registry (URL and title). Add new pages here.
 - `src/pages/`: one component per page, with page-specific CSS next to it.
-- `src/components/`: shared layout (header, nav, footer, sidebar) and the accordion.
-- `src/data/`: therapists, therapies and testimonials. Edit these to update site content.
-- `src/styles/`: the original WordPress theme and jQuery UI CSS, unchanged.
+- `src/components/`: shared layout (header, mobile menu, footer, call/text bar) and page shell.
+- `src/data/`: business details (phone, address, hours, prices), therapists, therapies and
+  testimonials. Edit these to update site content; the header, footer, contact page and search
+  engine structured data all read from `business.ts`.
+- `src/styles/global.css`: design tokens (colors, type scale, spacing) and shared styles. The layout
+  is mobile-first plain CSS with no framework.
+- `src/assets/logo.svg`: the vector swoosh logo.
 - `public/`: files copied as-is (`CNAME`, `robots.txt`, images, the intake PDF).
-- `scripts/prerender.ts`: writes `dist/<page>.html` for each route.
+- `scripts/prerender.ts`: writes `dist/<page>.html` for each route, plus JSON-LD business data on
+  the home page.
 
 ## URLs
 

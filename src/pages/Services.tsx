@@ -1,26 +1,54 @@
 import { InteriorPage } from "../components/InteriorPage.tsx";
+import { prices } from "../data/business.ts";
+
+const modalities = [
+  "Deep Tissue",
+  "Sports",
+  "Therapeutic Swedish Massage",
+  "Cupping",
+  "Lymphatic Drainage",
+  "Prenatal",
+  "Ashiatsu",
+  "Graston",
+  "Myofascial Release",
+  "TMJ",
+  "Craniosacral",
+  "Neuromuscular",
+  "Reiki",
+];
 
 export function Services() {
   return (
-    <InteriorPage heading="Services" postId={9}>
-      <p>
-        We specialize in Therapeutic Massage and offer the following modalities: Deep
-        <br />
-        Tissue, Sports, Therapeutic Swedish Massage, Cupping,
-        <br />
-        Lymphatic Drainage, Prenatal, Ashiatsu, Graston, Myofascial Release, TMJ, Craniosacral,
-        <br />
-        Neuromuscular, and Reiki. Please note, each therapist
-        <br />
-        specializes in combinations of different modalities, so please check with our
-        <br />
-        receptionist about availability for specific treatment styles. Click below to read
-        <br />
-        descriptions of each modality!
-        <br />
-        <br />
-        <a href="/services-massage">Massage Therapy Services &amp; Pricing &raquo;</a>
-      </p>
+    <InteriorPage heading="Services">
+      <div className="prose">
+        <p>
+          We specialize in Therapeutic Massage and offer the following modalities: Deep Tissue,
+          Sports, Therapeutic Swedish Massage, Cupping, Lymphatic Drainage, Prenatal, Ashiatsu,
+          Graston, Myofascial Release, TMJ, Craniosacral, Neuromuscular, and Reiki. Please note,
+          each therapist specializes in combinations of different modalities, so please check with
+          our receptionist about availability for specific treatment styles. Click below to read
+          descriptions of each modality!
+        </p>
+        <ul className="chip-list" aria-label="Modalities">
+          {modalities.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
+        <p>
+          <a className="btn btn--primary" href="/services-massage">
+            Massage Therapy Services &amp; Pricing
+          </a>
+        </p>
+        <h2>Prices</h2>
+        <ul className="price-grid">
+          {prices.map((p) => (
+            <li key={p.length} className="card">
+              <span>{p.length}</span>
+              <strong>{p.price}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
     </InteriorPage>
   );
 }

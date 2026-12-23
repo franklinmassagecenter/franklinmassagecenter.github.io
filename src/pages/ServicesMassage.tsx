@@ -1,10 +1,11 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { InteriorPage } from "../components/InteriorPage.tsx";
+import { business, packages, prices } from "../data/business.ts";
 import { THERAPIES, therapistNamesFor, type TherapyKey } from "../data/therapists.ts";
 import "./ServicesMassage.css";
 
 interface Service {
-  /** Also used as the element id of the therapist list, e.g. `#Deep`. */
+  /** Also used as the element id of the service card, e.g. `#Deep`. */
   therapy: TherapyKey;
   title: string;
   body: ReactNode;
@@ -285,10 +286,10 @@ const services: Service[] = [
           true relief in one transformative experience.
         </p>
         <p>* Buccal Therapy has special pricing:</p>
-        <div className="buccal-pricing">
-          <p>75 minute service: $180</p>
-          <p>90 minute service: $230</p>
-        </div>
+        <ul>
+          <li>75 minute service: $180</li>
+          <li>90 minute service: $230</li>
+        </ul>
       </>
     ),
   },
@@ -345,80 +346,98 @@ const services: Service[] = [
   },
 ];
 
-const prices = [
-  ["30 minute", "$70"],
-  ["45 minute", "$105"],
-  ["60 minute", "$135"],
-  ["75 minute", "$155"],
-  ["90 minute", "$195"],
-  ["2 hour", "$270"],
-] as const;
-
-const packages = [
-  ["5 - 60 min massages", "$650"],
-  ["5 - 90 min massages", "$950"],
-  ["5 - 2 hour massages", "$1,325"],
-] as const;
+const visibleServices = services.filter((s) => !s.hidden);
 
 export function ServicesMassage() {
   return (
-    <InteriorPage heading="Services – Massage" postId={73}>
-      {services
-        .filter((s) => !s.hidden)
-        .map((service) => (
-          <Fragment key={service.therapy}>
-            <div className="service">
-              <h2>{service.title}</h2>
-              {service.body}
-              <p id={service.therapy}>
-                <b>Therapists: </b>
-                {therapistNamesFor(THERAPIES[service.therapy]).join(", ")}
-              </p>
-            </div>
-            <hr />
-          </Fragment>
-        ))}
+    <InteriorPage
+      heading="Services – Massage"
+      intro="Each therapist specializes in a different combination of modalities. Pick a service to read more, or jump to prices."
+      sidebar={false}
+    >
+      <div className="services-layout">
+        <nav className="services-layout__nav" aria-labelledby="services-nav-heading">
+          <h2 id="services-nav-heading">On this page</h2>
+          <ul className="chip-list services-jump">
+            {visibleServices.map((s) => (
+              <li key={s.therapy}>
+                <a href={`#${s.therapy}`}>{s.title}</a>
+              </li>
+            ))}
+            <li className="services-jump__prices">
+              <a href="#prices">Prices &amp; packages</a>
+            </li>
+          </ul>
+        </nav>
 
-      <p>&nbsp;</p>
-      <h2>Prices</h2>
-      {prices.map(([length, price]) => (
-        <p key={length}>
-          {length} service: {price}
-        </p>
-      ))}
-      <p>&nbsp;</p>
-      <h4>Packages</h4>
-      <p>Save $25 ($5 per massage) by purchasing a series package!</p>
-      {packages.map(([name, price]) => (
-        <p key={name}>
-          {name} &ndash; <strong>{price}</strong>
-        </p>
-      ))}
-      <p>
-        <strong>&nbsp;</strong>
-      </p>
-      <p>
-        <strong>Outcall Massage</strong>
-      </p>
-      <p>Call for pricing. $100 surcharge for appointments after 8pm.</p>
-      <p>&nbsp;</p>
-      <p>
-        <a
-          href="https://squareup.com/gift/BH9Z59E7WRG0T/order"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <b>Purchase gift cards</b>
-        </a>
-      </p>
-      <p>Gift cards may only be redeemed for dollar amount 2 years after purchase.</p>
-      <p>&nbsp;</p>
-      <div className="cancellation-policy">
-        We value your business and appreciate your cooperation with our cancellation policy. Please
-        respect our scheduling by keeping appointments whenever possible and providing a minimum of
-        24 hours notice when canceling or rescheduling appointments, and 48 hours notice for any
-        2-hour appointments or out-call massages. We reserve the right to charge full price for the
-        missed appointment. All massages must have credit card on file to hold appointment.
+        <div>
+          <div className="services">
+            {visibleServices.map((service) => (
+              <article key={service.therapy} id={service.therapy} className="card service prose">
+                <h2>{service.title}</h2>
+                {service.body}
+                <p className="service__therapists">
+                  <b>Therapists: </b>
+                  {therapistNamesFor(THERAPIES[service.therapy]).join(", ")}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <section id="prices" className="pricing" aria-labelledby="prices-heading">
+            <h2 id="prices-heading">Prices</h2>
+            <ul className="price-grid">
+              {prices.map((p) => (
+                <li key={p.length} className="card">
+                  <span>{p.length} service</span>
+                  <strong>{p.price}</strong>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pricing__extras">
+              <section className="card">
+                <h3>Packages</h3>
+                <p>Save $25 ($5 per massage) by purchasing a series package!</p>
+                <ul className="pricing__packages">
+                  {packages.map((p) => (
+                    <li key={p.name}>
+                      <span>{p.name}</span>
+                      <strong>{p.price}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="card">
+                <h3>Outcall Massage</h3>
+                <p>Call for pricing. $100 surcharge for appointments after 8pm.</p>
+              </section>
+
+              <section className="card">
+                <h3>Gift Cards</h3>
+                <p>Gift cards may only be redeemed for dollar amount 2 years after purchase.</p>
+                <a
+                  className="btn btn--primary"
+                  href={business.giftCards}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Purchase gift cards
+                </a>
+              </section>
+            </div>
+
+            <p className="cancellation-policy">
+              We value your business and appreciate your cooperation with our cancellation policy.
+              Please respect our scheduling by keeping appointments whenever possible and providing
+              a minimum of 24 hours notice when canceling or rescheduling appointments, and 48 hours
+              notice for any 2-hour appointments or out-call massages. We reserve the right to
+              charge full price for the missed appointment. All massages must have credit card on
+              file to hold appointment.
+            </p>
+          </section>
+        </div>
       </div>
     </InteriorPage>
   );

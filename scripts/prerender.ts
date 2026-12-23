@@ -8,7 +8,7 @@ interface RenderedPage {
   file: string;
   title: string;
   canonicalUrl: string;
-  bodyClass: string;
+  structuredData?: object;
   html: string;
 }
 
@@ -34,10 +34,14 @@ for (const page of renderPages()) {
   const head = [
     `<title>${escapeHtml(page.title)}</title>`,
     `<link rel="canonical" href="${escapeHtml(page.canonicalUrl)}" />`,
-  ].join("\n    ");
+  ];
+  if (page.structuredData) {
+    // Escaping "<" keeps the JSON from closing the script tag early.
+    const json = JSON.stringify(page.structuredData).replace(/</g, "\\u003c");
+    head.push(`<script type="application/ld+json">${json}</script>`);
+  }
 
-  let html = replaceOnce(template, "<!--app-head-->", head);
-  html = replaceOnce(html, "<body>", `<body class="${escapeHtml(page.bodyClass)}">`);
+  let html = replaceOnce(template, "<!--app-head-->", head.join("\n    "));
   html = replaceOnce(html, '<div id="root">', `<div id="root" data-page="${escapeHtml(page.id)}">`);
   html = replaceOnce(html, "<!--app-html-->", page.html);
 

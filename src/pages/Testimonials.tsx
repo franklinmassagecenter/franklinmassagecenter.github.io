@@ -4,21 +4,23 @@ import "./Testimonials.css";
 
 export function Testimonials() {
   return (
-    <InteriorPage heading="Testimonials" postId={11}>
-      <div id="testimonials">
+    <InteriorPage heading="Testimonials" sidebar={false}>
+      <div className="testimonials">
         {interleave(testimonialGroups).map((t) => (
-          <div key={`${t.author}: ${t.text}`} className="testimonial">
-            <div className="testimonial-text">{t.text}</div>
-            <div className="testimonial-author">{`- ${t.author}`}</div>
-            {t.authorTitle && <div className="testimonial-author">{t.authorTitle}</div>}
-            {t.authorLink && (
-              <div className="testimonial-author">
+          <figure key={`${t.author}: ${t.text}`} className="card testimonial">
+            <blockquote>
+              <p>{t.text}</p>
+            </blockquote>
+            <figcaption>
+              <span className="testimonial__author">{t.author}</span>
+              {t.authorTitle && <span>{t.authorTitle}</span>}
+              {t.authorLink && (
                 <a target="_blank" rel="noopener noreferrer" href={t.authorLink.link}>
                   {t.authorLink.text}
                 </a>
-              </div>
-            )}
-          </div>
+              )}
+            </figcaption>
+          </figure>
         ))}
       </div>
     </InteriorPage>

@@ -19,7 +19,6 @@ if (!page) {
   );
 } else {
   document.title = page.title;
-  document.body.className = page.bodyClass;
   createRoot(root).render(
     <StrictMode>
       <App page={page} />

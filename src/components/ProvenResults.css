@@ -1,0 +1,26 @@
+.proven-results h2 {
+  margin: var(--space-1) 0 var(--space-4);
+  font-size: var(--step-2);
+}
+
+.proven-results ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.proven-results li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.proven-results li svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.3em;
+  color: var(--color-blue);
+}
