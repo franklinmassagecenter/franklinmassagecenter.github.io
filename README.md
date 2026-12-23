@@ -6,7 +6,7 @@ with no server.
 
 ## Development
 
-Requires Node 22.18+ (see `.nvmrc`).
+Requires Node 26+ (see `.nvmrc`).
 
 ```sh
 npm install
