@@ -101,9 +101,16 @@
 }
 
 .home-awards__heading {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-2);
   color: #fff;
   font-size: var(--step-2);
+  text-align: center;
+}
+
+.home-awards__lead {
+  max-width: 36rem;
+  margin: 0 auto var(--space-6);
+  color: #d7e0eb;
   text-align: center;
 }
 
