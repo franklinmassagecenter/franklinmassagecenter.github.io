@@ -17,7 +17,6 @@ const results = [
 export function ProvenResults({ showLink = true }: { showLink?: boolean }) {
   return (
     <section className="card proven-results" aria-labelledby="proven-results-heading">
-      <p className="eyebrow">Benefits of regular massage</p>
       <h2 id="proven-results-heading">Proven Results</h2>
       <ul>
         {results.map((r) => (
