@@ -49,7 +49,7 @@
 
 @media (max-width: 47.99rem) {
   :root {
-    --header-height: 64px;
+    --header-height: 76px;
     --mobile-bar-height: 68px;
   }
 }

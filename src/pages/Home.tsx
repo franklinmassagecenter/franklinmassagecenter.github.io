@@ -26,7 +26,7 @@ export function Home() {
       <section className="home-hero">
         <div className="container home-hero__inner">
           <div className="home-hero__text">
-            <p className="eyebrow">Brentwood, Tennessee</p>
+            <p className="eyebrow">{business.name} &middot; Brentwood, TN</p>
             <h1>{business.tagline}</h1>
             <p className="lead">
               Licensed Massage Therapists treating athletes, chronic pain, and everyday stress, with
