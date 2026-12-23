@@ -29,9 +29,8 @@ export function Home() {
             <p className="eyebrow">{business.name}</p>
             <h1>Deep tissue &amp; sports massage in Brentwood</h1>
             <p className="lead">
-              Whether you&apos;re training for a race, recovering from an injury, or carrying too
-              much stress, our licensed therapists find the source of your pain and help you move
-              freely again.
+              Our licensed massage therapists do focused work on sore and injured muscles. Many of
+              our clients are runners or people living with chronic pain.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href={telHref}>
@@ -56,21 +55,21 @@ export function Home() {
       <section className="section" aria-labelledby="welcome-heading">
         <div className="container home-welcome">
           <div className="prose">
-            <h2 id="welcome-heading">Massage with a purpose</h2>
+            <h2 id="welcome-heading">How we work</h2>
             <p>
-              Every session starts with your goals. Our Licensed Massage Therapists specialize in
-              deep tissue massage, myofascial release, and other evidence-informed techniques, and
-              tailor each treatment to athletes, people living with chronic pain, and anyone who
-              needs to unwind.
+              We start each appointment by asking what hurts and what you want out of the session.
+              Pain often comes from somewhere other than where you feel it, so we look for the
+              muscles causing it and work there.
             </p>
             <p>
-              We look past the sore spot to the patterns behind it, so you leave with more than a
-              few hours of relief: easier movement, less pain, and a better quality of life.
+              Our therapists specialize in deep tissue massage and myofascial release. Some also
+              offer cupping, Graston, ashiatsu, prenatal massage, or lymphatic drainage. The{" "}
+              <a href="/services">Services page</a> lists who does what.
             </p>
             <p>
-              We work alongside Fleet Feet, Nolensville Running Club, Barry Hill Chiropractic and
-              Wellness, Nashville Physical Therapy, and trusted trainers and orthopedic specialists
-              across the region, so your care fits into the bigger picture.
+              We partner with Fleet Feet and the Nolensville Running Club. We also work closely with
+              Barry Hill Chiropractic and Wellness, Nashville Physical Therapy, and local personal
+              trainers and orthopedic specialists.
             </p>
           </div>
           <ProvenResults />
@@ -80,11 +79,11 @@ export function Home() {
       <section className="home-awards" aria-labelledby="awards-heading">
         <div className="container">
           <h2 id="awards-heading" className="home-awards__heading">
-            Recognized across Nashville
+            Awards
           </h2>
           <p className="home-awards__lead">
-            Nashville Fit Magazine&apos;s Best of 2017, 2020, and 2022, and a Sizzle Awards winner
-            in 2021 and 2022.
+            Voted Best of by Nashville Fit Magazine in 2017, 2020, and 2022. Sizzle Awards winner in
+            2021 and 2022.
           </p>
           <ul className="home-awards__list">
             {awards.map((award) => (
@@ -108,12 +107,10 @@ export function Home() {
       <section className="section section--sand" aria-labelledby="pricing-heading">
         <div className="container home-pricing">
           <div>
-            <p className="eyebrow">Services &amp; Pricing</p>
-            <h2 id="pricing-heading">Simple, upfront pricing</h2>
+            <h2 id="pricing-heading">Prices</h2>
             <p className="lead">
-              Pick a session length and we&apos;ll tailor the work to you, from deep tissue and
-              sports massage to cupping, prenatal, and lymphatic drainage. Save with five-session
-              packages.
+              Prices depend on session length, from 30 minutes to 2 hours. Buy a package of five
+              sessions and save $25.
             </p>
             <a className="btn btn--secondary" href="/services">
               See all services
@@ -133,7 +130,7 @@ export function Home() {
       <section className="section" aria-labelledby="reviews-heading">
         <div className="container">
           <div className="home-section-head">
-            <h2 id="reviews-heading">What our clients say</h2>
+            <h2 id="reviews-heading">Client reviews</h2>
             <a className="text-link" href="/testimonials">
               Read all testimonials &rarr;
             </a>
