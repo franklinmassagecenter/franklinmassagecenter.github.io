@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "serve site",
+      "type": "shell",
+      "command": "npx --yes serve . -l 5055 --no-clipboard",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "serve",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": {
+          "activesBegin": true,
+          "beginsPattern": ".",
+          "endsPattern": "Accepting connections|Serving!|Local:"
+        }
+      }
+    },
+    {
+      "label": "stop serve site",
+      "type": "shell",
+      "command": "echo ${input:terminateServe}",
+      "presentation": { "reveal": "never" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "terminateServe",
+      "type": "command",
+      "command": "workbench.action.tasks.terminate",
+      "args": "serve site"
+    }
+  ]
+}
