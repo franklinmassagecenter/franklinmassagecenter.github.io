@@ -326,6 +326,17 @@ a:hover {
   text-decoration: underline;
 }
 
+.term-list--links a {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.term-list--links a:hover {
+  color: var(--color-navy);
+  text-decoration-color: currentColor;
+}
+
 .price-list {
   list-style: none;
   display: grid;

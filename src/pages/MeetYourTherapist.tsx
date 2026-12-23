@@ -1,6 +1,7 @@
 import { ChevronIcon } from "../components/Icons.tsx";
 import { InteriorPage } from "../components/InteriorPage.tsx";
 import { sortForDisplay, therapists } from "../data/therapists.ts";
+import { serviceLinks } from "../data/services.tsx";
 import "./MeetYourTherapist.css";
 
 export function MeetYourTherapist() {
@@ -20,10 +21,11 @@ export function MeetYourTherapist() {
               {therapist.bio.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
-              <ul className="term-list" aria-label="Therapies">
-                {[...therapist.therapies].sort().map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
+              <ul className="term-list term-list--links" aria-label="Therapies">
+                {[...therapist.therapies].sort().map((t) => {
+                  const href = serviceLinks.get(t);
+                  return <li key={t}>{href ? <a href={href}>{t}</a> : t}</li>;
+                })}
               </ul>
             </div>
           </details>
