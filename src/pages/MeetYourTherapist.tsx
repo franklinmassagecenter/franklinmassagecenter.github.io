@@ -1,10 +1,26 @@
+import { useEffect } from "react";
 import { ChevronIcon } from "../components/Icons.tsx";
 import { InteriorPage } from "../components/InteriorPage.tsx";
-import { sortForDisplay, therapists } from "../data/therapists.ts";
+import { sortForDisplay, therapistId, therapists } from "../data/therapists.ts";
 import { serviceLinks } from "../data/services.tsx";
 import "./MeetYourTherapist.css";
 
+/** Opens and scrolls to the bio named in the URL hash, e.g. #robin-barbee. */
+function openBioFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id ? document.getElementById(id) : null;
+  if (!(target instanceof HTMLDetailsElement)) return;
+  target.open = true;
+  target.scrollIntoView();
+}
+
 export function MeetYourTherapist() {
+  useEffect(() => {
+    openBioFromHash();
+    window.addEventListener("hashchange", openBioFromHash);
+    return () => window.removeEventListener("hashchange", openBioFromHash);
+  }, []);
+
   return (
     <InteriorPage
       heading="Meet Your Therapist"
@@ -12,7 +28,12 @@ export function MeetYourTherapist() {
     >
       <div className="therapists">
         {sortForDisplay(therapists).map((therapist, index) => (
-          <details key={therapist.name} className="card therapist" open={index === 0}>
+          <details
+            key={therapist.name}
+            id={therapistId(therapist.name)}
+            className="card therapist"
+            open={index === 0}
+          >
             <summary>
               <span>{therapist.name}</span>
               <ChevronIcon />

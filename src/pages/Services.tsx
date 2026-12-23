@@ -1,7 +1,8 @@
+import { Fragment } from "react";
 import { InteriorPage } from "../components/InteriorPage.tsx";
 import { business, packages, prices } from "../data/business.ts";
 import { visibleServices } from "../data/services.tsx";
-import { THERAPIES, therapistNamesFor } from "../data/therapists.ts";
+import { THERAPIES, therapistId, therapistNamesFor } from "../data/therapists.ts";
 import "./Services.css";
 
 export function Services() {
@@ -34,7 +35,12 @@ export function Services() {
                 {service.body}
                 <p className="service__therapists">
                   <b>Therapists: </b>
-                  {therapistNamesFor(THERAPIES[service.therapy]).join(", ")}
+                  {therapistNamesFor(THERAPIES[service.therapy]).map((name, i) => (
+                    <Fragment key={name}>
+                      {i > 0 && ", "}
+                      <a href={`/meet-your-therapist#${therapistId(name)}`}>{name}</a>
+                    </Fragment>
+                  ))}
                 </p>
               </article>
             ))}
