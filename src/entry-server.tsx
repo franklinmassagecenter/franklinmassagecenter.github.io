@@ -3,7 +3,22 @@ import { renderToString } from "react-dom/server";
 import { App } from "./App.tsx";
 import logoUrl from "./assets/logo.svg";
 import { structuredData } from "./data/business.ts";
-import { SITE_URL, canonicalUrl, outputFile, pages } from "./routes.ts";
+import { SITE_URL, canonicalUrl, outputFile, pages, redirects } from "./routes.ts";
+
+export interface RenderedRedirect {
+  file: string;
+  /** Site-relative target path, e.g. `/services`. */
+  to: string;
+  canonicalUrl: string;
+}
+
+export function renderRedirects(): RenderedRedirect[] {
+  return redirects.map((r) => ({
+    file: outputFile({ path: r.from }),
+    to: r.to,
+    canonicalUrl: SITE_URL + r.to,
+  }));
+}
 
 export interface RenderedPage {
   id: string;

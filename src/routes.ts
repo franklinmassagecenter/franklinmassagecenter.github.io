@@ -4,7 +4,6 @@ import { Home } from "./pages/Home.tsx";
 import { MeetYourTherapist } from "./pages/MeetYourTherapist.tsx";
 import { Partners } from "./pages/Partners.tsx";
 import { Services } from "./pages/Services.tsx";
-import { ServicesMassage } from "./pages/ServicesMassage.tsx";
 import { Testimonials } from "./pages/Testimonials.tsx";
 import { WhyMassageTherapy } from "./pages/WhyMassageTherapy.tsx";
 
@@ -44,12 +43,6 @@ export const pages: Page[] = [
     Component: Services,
   },
   {
-    id: "services-massage",
-    path: "/services-massage",
-    title: "Franklin Massage Center | Services \u2013 Massage",
-    Component: ServicesMassage,
-  },
-  {
     id: "testimonials",
     path: "/testimonials",
     title: "Franklin Massage Center | Testimonials",
@@ -69,8 +62,30 @@ export const pages: Page[] = [
   },
 ];
 
-export function outputFile(page: Page): string {
+export interface Redirect {
+  from: string;
+  to: string;
+}
+
+/** Retired URLs that Google has indexed. Each gets a stub page that forwards to `to`. */
+export const redirects: Redirect[] = [{ from: "/services-massage", to: "/services" }];
+
+export function outputFile(page: Pick<Page, "path">): string {
   return page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
+}
+
+function normalizePath(pathname: string): string {
+  return (
+    pathname
+      .replace(/\/index\.html$/, "/")
+      .replace(/\.html$/, "")
+      .replace(/(.)\/+$/, "$1") || "/"
+  );
+}
+
+export function findRedirect(pathname: string): Redirect | undefined {
+  const normalized = normalizePath(pathname);
+  return redirects.find((r) => r.from === normalized);
 }
 
 export function canonicalUrl(page: Page): string {
@@ -83,10 +98,6 @@ export function findPageById(id: string | undefined): Page | undefined {
 
 /** Matches `/contact`, `/contact.html` and `/contact/` (the dev server serves all three). */
 export function findPageByPath(pathname: string): Page | undefined {
-  const normalized =
-    pathname
-      .replace(/\/index\.html$/, "/")
-      .replace(/\.html$/, "")
-      .replace(/(.)\/+$/, "$1") || "/";
+  const normalized = normalizePath(pathname);
   return pages.find((p) => p.path === normalized);
 }

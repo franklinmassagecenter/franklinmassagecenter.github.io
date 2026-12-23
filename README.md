@@ -45,6 +45,11 @@ debug session ends:
 Each page is written as `dist/<name>.html`, which GitHub Pages serves at the extensionless
 `/<name>` URL that Google indexes. Don't change a page's `path` without adding a redirect.
 
+To retire a URL, add it to `redirects` in `src/routes.ts`. The build writes a small stub page there
+that forwards visitors (keeping any `#anchor`) and points Google at the new URL with a canonical
+link and an instant meta refresh, since GitHub Pages can't send real 301s. For example,
+`/services-massage` forwards to `/services`.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` builds, tests and deploys `main` to GitHub Pages. The repository's

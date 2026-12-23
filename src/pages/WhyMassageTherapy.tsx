@@ -27,7 +27,7 @@ export function WhyMassageTherapy() {
           maintain bodily well-being.
         </p>
         <p>
-          <a className="btn btn--secondary" href="/services-massage">
+          <a className="btn btn--secondary" href="/services">
             Learn about our Therapeutic Modalities
           </a>
         </p>

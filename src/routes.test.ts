@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findPageByPath, outputFile, pages } from "./routes.ts";
+import { findPageByPath, findRedirect, outputFile, pages, redirects } from "./routes.ts";
 
 describe("findPageByPath", () => {
   it.each(["/contact", "/contact.html", "/contact/"])("resolves %s", (path) => {
@@ -23,10 +23,25 @@ describe("outputFile", () => {
       "/why-massage-therapy": "why-massage-therapy.html",
       "/meet-your-therapist": "meet-your-therapist.html",
       "/services": "services.html",
-      "/services-massage": "services-massage.html",
       "/testimonials": "testimonials.html",
       "/partners": "partners.html",
       "/contact": "contact.html",
     });
+  });
+});
+
+describe("redirects", () => {
+  it.each(["/services-massage", "/services-massage.html", "/services-massage/"])(
+    "forwards %s to /services",
+    (path) => {
+      expect(findRedirect(path)?.to).toBe("/services");
+    },
+  );
+
+  it("only retires URLs that are no longer pages and points at live pages", () => {
+    for (const r of redirects) {
+      expect(findPageByPath(r.from)).toBeUndefined();
+      expect(findPageByPath(r.to)).toBeDefined();
+    }
   });
 });

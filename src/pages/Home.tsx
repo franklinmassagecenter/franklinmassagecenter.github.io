@@ -115,7 +115,7 @@ export function Home() {
               sports massage to cupping, prenatal, and lymphatic drainage. Save with five-session
               packages.
             </p>
-            <a className="btn btn--secondary" href="/services-massage">
+            <a className="btn btn--secondary" href="/services">
               See all services
             </a>
           </div>

@@ -12,6 +12,12 @@ interface RenderedPage {
   html: string;
 }
 
+interface RenderedRedirect {
+  file: string;
+  to: string;
+  canonicalUrl: string;
+}
+
 const root = resolve(import.meta.dirname, "..");
 const distDir = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
@@ -26,8 +32,11 @@ function replaceOnce(source: string, search: string, replacement: string): strin
 }
 
 const template = await readFile(join(distDir, "index.html"), "utf8");
-const { renderPages } = (await import(pathToFileURL(join(ssrDir, "entry-server.js")).href)) as {
+const { renderPages, renderRedirects } = (await import(
+  pathToFileURL(join(ssrDir, "entry-server.js")).href
+)) as {
   renderPages: () => RenderedPage[];
+  renderRedirects: () => RenderedRedirect[];
 };
 
 for (const page of renderPages()) {
@@ -47,6 +56,28 @@ for (const page of renderPages()) {
 
   await writeFile(join(distDir, page.file), html);
   console.log(`prerendered ${page.file}`);
+}
+
+// GitHub Pages can't send real 301s. Google treats an instant meta refresh as a permanent
+// redirect; the script also carries over #anchors (e.g. /services-massage#Cupping).
+for (const r of renderRedirects()) {
+  const to = escapeHtml(r.to);
+  const html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <link rel="canonical" href="${escapeHtml(r.canonicalUrl)}" />
+    <meta http-equiv="refresh" content="0; url=${to}" />
+    <script>location.replace(${JSON.stringify(r.to).replace(/</g, "\\u003c")} + location.search + location.hash)</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="${to}">${to}</a>.</p>
+  </body>
+</html>
+`;
+  await writeFile(join(distDir, r.file), html);
+  console.log(`wrote redirect ${r.file} -> ${r.to}`);
 }
 
 // Cloudflare Pages (used only for review previews) sets CF_PAGES; keep those copies out of search results.
