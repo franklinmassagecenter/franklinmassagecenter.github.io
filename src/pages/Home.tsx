@@ -29,8 +29,8 @@ export function Home() {
             <p className="eyebrow">{business.name}</p>
             <h1>Deep tissue &amp; sports massage in Brentwood</h1>
             <p className="lead">
-              That nagging pain has a source. Our licensed therapists find it and work it loose, so
-              you can get back to training and feel like yourself again.
+              Our experienced Licensed Massage Therapists provide personalized therapeutic care for
+              athletes, people with chronic pain, and anyone seeking stress relief.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href={telHref}>
@@ -55,22 +55,27 @@ export function Home() {
       <section className="section" aria-labelledby="welcome-heading">
         <div className="container home-welcome">
           <div className="prose">
-            <h2 id="welcome-heading">Massage that gets to the root of it</h2>
+            <h2 id="welcome-heading">Welcome</h2>
             <p>
-              Every session starts with a conversation about what hurts and what you want out of
-              your time on the table. Pain often shows up far from where it starts, so we follow it
-              back to the source and focus our work there.
+              Our mission is to provide high-quality, personalized therapeutic care for every
+              client. Our therapists specialize in deep tissue massage and myofascial release, along
+              with a variety of evidence-informed modalities.
             </p>
             <p>
-              Our therapists specialize in deep tissue massage and myofascial release, and between
-              them they also offer cupping, Graston, ashiatsu, prenatal massage, and lymphatic
-              drainage. Not sure what you need? Tell us when you call and we&apos;ll match you with
-              the right therapist, or browse the <a href="/services">full list of services</a>.
+              We take a comprehensive approach, working to identify the underlying patterns behind
+              your pain. The goal is relief that lasts and easier movement day to day.
             </p>
             <p>
-              Local runners know us well. We&apos;re partners with Fleet Feet and the Nolensville
-              Running Club, and we work alongside Barry Hill Chiropractic and Wellness, Nashville
-              Physical Therapy, and orthopedic specialists across the area.
+              We&apos;re honored to collaborate with community partners like Fleet Feet and the
+              Nolensville Running Club, and we maintain strong professional relationships with Barry
+              Hill Chiropractic and Wellness, Nashville Physical Therapy, top personal trainers, and
+              orthopedic specialists throughout the region.
+            </p>
+            <p>
+              Whether you&apos;re recovering from an injury, preparing for an event, or managing
+              chronic pain, we&apos;re committed to the highest standard of care. See our{" "}
+              <a href="/services">services &amp; pricing</a> to find the right massage for you, then
+              call or text to book.
             </p>
           </div>
           <ProvenResults />
@@ -80,11 +85,11 @@ export function Home() {
       <section className="home-awards" aria-labelledby="awards-heading">
         <div className="container">
           <h2 id="awards-heading" className="home-awards__heading">
-            Five-time award winner
+            Award-winning care
           </h2>
           <p className="home-awards__lead">
-            Nashville Fit Magazine readers voted us Best of in 2017, 2020, and 2022, and we took
-            home Sizzle Awards in 2021 and 2022.
+            Our dedication to clinical excellence and compassionate service has earned us Nashville
+            Fit Magazine&apos;s Best of 2017, 2020, and 2022, and Sizzle Awards in 2021 and 2022.
           </p>
           <ul className="home-awards__list">
             {awards.map((award) => (
@@ -108,10 +113,10 @@ export function Home() {
       <section className="section section--sand" aria-labelledby="pricing-heading">
         <div className="container home-pricing">
           <div>
-            <h2 id="pricing-heading">Book the time you need</h2>
+            <h2 id="pricing-heading">Services &amp; pricing</h2>
             <p className="lead">
-              Sessions run from 30 minutes to 2 hours, priced by length. Coming in regularly? A
-              five-session package saves you $25.
+              Sessions run from 30 minutes to 2 hours. Save $25 ($5 per massage) when you purchase a
+              series package of five.
             </p>
             <a className="btn btn--secondary" href="/services">
               See all services
@@ -131,7 +136,7 @@ export function Home() {
       <section className="section" aria-labelledby="reviews-heading">
         <div className="container">
           <div className="home-section-head">
-            <h2 id="reviews-heading">Hear it from our clients</h2>
+            <h2 id="reviews-heading">What our clients say</h2>
             <a className="text-link" href="/testimonials">
               Read all testimonials &rarr;
             </a>
