@@ -40,9 +40,9 @@ export function Services() {
           </a>
         </p>
         <h2>Prices</h2>
-        <ul className="price-grid">
+        <ul className="price-list card">
           {prices.map((p) => (
-            <li key={p.length} className="card">
+            <li key={p.length}>
               <span>{p.length}</span>
               <strong>{p.price}</strong>
             </li>

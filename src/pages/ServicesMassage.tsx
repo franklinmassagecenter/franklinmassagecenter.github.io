@@ -386,9 +386,9 @@ export function ServicesMassage() {
 
           <section id="prices" className="pricing" aria-labelledby="prices-heading">
             <h2 id="prices-heading">Prices</h2>
-            <ul className="price-grid">
+            <ul className="price-list card">
               {prices.map((p) => (
-                <li key={p.length} className="card">
+                <li key={p.length}>
                   <span>{p.length} service</span>
                   <strong>{p.price}</strong>
                 </li>

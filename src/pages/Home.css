@@ -161,28 +161,6 @@
   justify-items: start;
 }
 
-.home-pricing__list {
-  list-style: none;
-  display: grid;
-  gap: 0;
-}
-
-.home-pricing__list li {
-  display: flex;
-  justify-content: space-between;
-  padding-block: var(--space-3);
-  border-bottom: 1px dashed var(--color-line);
-}
-
-.home-pricing__list li:last-child {
-  border-bottom: 0;
-}
-
-.home-pricing__list strong {
-  color: var(--color-navy);
-  font-size: var(--step-1);
-}
-
 @media (min-width: 56rem) {
   .home-pricing {
     grid-template-columns: 1.3fr 1fr;

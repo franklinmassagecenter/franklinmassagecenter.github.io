@@ -119,7 +119,7 @@ export function Home() {
               See all services
             </a>
           </div>
-          <ul className="home-pricing__list card">
+          <ul className="price-list card">
             {prices.map((p) => (
               <li key={p.length}>
                 <span>{p.length}</span>
