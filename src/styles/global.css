@@ -50,7 +50,7 @@
 @media (max-width: 47.99rem) {
   :root {
     --header-height: 76px;
-    --mobile-bar-height: 68px;
+    --mobile-bar-height: calc(68px + env(safe-area-inset-bottom));
   }
 }
 
@@ -181,8 +181,7 @@ a:hover {
   margin-top: var(--space-4);
 }
 
-.prose > h2,
-.prose > h3 {
+.prose > * + :is(h2, h3) {
   margin-top: var(--space-6);
 }
 
@@ -283,6 +282,12 @@ a:hover {
 
 .text-link:hover {
   text-decoration: underline;
+}
+
+.prose .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 /* Multi-column list of short terms (modalities, therapies) */

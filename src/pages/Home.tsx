@@ -114,10 +114,7 @@ export function Home() {
         <div className="container home-pricing">
           <div>
             <h2 id="pricing-heading">Services &amp; pricing</h2>
-            <p className="lead">
-              Sessions run from 30 minutes to 2 hours. Save $25 ($5 per massage) when you purchase a
-              series package of five.
-            </p>
+            <p className="lead">Sessions run from 30 minutes to 2 hours.</p>
             <a className="btn btn--secondary" href="/services">
               See all services
             </a>

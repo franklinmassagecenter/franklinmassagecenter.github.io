@@ -1,4 +1,5 @@
 import { StrictMode } from "react";
+import { flushSync } from "react-dom";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import { findPageById, findPageByPath, findRedirect } from "./routes.ts";
@@ -23,9 +24,16 @@ if (redirect) {
   );
 } else {
   document.title = page.title;
-  createRoot(root).render(
-    <StrictMode>
-      <App page={page} />
-    </StrictMode>,
+  const reactRoot = createRoot(root);
+  flushSync(() =>
+    reactRoot.render(
+      <StrictMode>
+        <App page={page} />
+      </StrictMode>,
+    ),
   );
+  // Prerendered pages get native #hash scrolling; dev renders after load, so scroll manually.
+  if (location.hash) {
+    document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  }
 }

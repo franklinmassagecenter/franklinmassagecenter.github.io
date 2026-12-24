@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { InteriorPage } from "../components/InteriorPage.tsx";
-import { business, packages, prices } from "../data/business.ts";
+import { business, packageSavings, packages, prices } from "../data/business.ts";
 import { visibleServices } from "../data/services.tsx";
 import { THERAPIES, therapistId, therapistNamesFor } from "../data/therapists.ts";
 import "./Services.css";
@@ -60,7 +60,10 @@ export function Services() {
             <div className="pricing__extras">
               <section className="card">
                 <h3>Packages</h3>
-                <p>Save $25 ($5 per massage) by purchasing a series package!</p>
+                <p>
+                  Save {packageSavings.discount} ({packageSavings.perMassage} per massage) when you
+                  purchase a package of {packageSavings.packageSize}:
+                </p>
                 <ul className="pricing__packages">
                   {packages.map((p) => (
                     <li key={p.name}>

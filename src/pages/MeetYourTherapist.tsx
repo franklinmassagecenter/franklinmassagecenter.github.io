@@ -31,6 +31,13 @@ export function MeetYourTherapist() {
           <details
             key={therapist.name}
             id={therapistId(therapist.name)}
+            name="therapist"
+            onToggle={(e) => {
+              // Collapsing a longer bio above this one can push it off screen.
+              const el = e.currentTarget;
+              const headerHeight = document.querySelector("header")?.offsetHeight ?? 0;
+              if (el.open && el.getBoundingClientRect().top < headerHeight) el.scrollIntoView();
+            }}
             className="card therapist"
             open={index === 0}
           >

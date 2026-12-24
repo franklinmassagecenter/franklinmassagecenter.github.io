@@ -39,20 +39,46 @@ export function formatTime(time: string): string {
   return m ? `${hour12}:${String(m).padStart(2, "0")}${suffix}` : `${hour12}${suffix}`;
 }
 
-export const prices = [
-  { length: "30 minute", price: "$70" },
-  { length: "45 minute", price: "$105" },
-  { length: "60 minute", price: "$135" },
-  { length: "75 minute", price: "$155" },
-  { length: "90 minute", price: "$195" },
-  { length: "2 hour", price: "$270" },
+const rates = [
+  { length: "30 minute", dollars: 70, packaged: false },
+  { length: "45 minute", dollars: 105, packaged: false },
+  { length: "60 minute", dollars: 135, packaged: true },
+  { length: "75 minute", dollars: 155, packaged: false },
+  { length: "90 minute", dollars: 195, packaged: true },
+  { length: "2 hour", dollars: 270, packaged: true },
 ] as const;
 
-export const packages = [
-  { name: "5 - 60 min massages", price: "$650" },
-  { name: "5 - 90 min massages", price: "$950" },
-  { name: "5 - 2 hour massages", price: "$1,325" },
-] as const;
+const usd = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+const wholeUsd = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+
+function formatUsd(dollars: number): string {
+  return (Number.isInteger(dollars) ? wholeUsd : usd).format(dollars);
+}
+
+const packageSize = 5;
+const packageDiscount = 25;
+
+export const packageSavings = {
+  packageSize,
+  discount: formatUsd(packageDiscount),
+  perMassage: formatUsd(packageDiscount / packageSize),
+};
+
+export const prices = rates.map(({ length, dollars }) => ({ length, price: formatUsd(dollars) }));
+
+export const packages = rates
+  .filter((rate) => rate.packaged)
+  .map((rate) => ({
+    name: `${packageSize} - ${rate.length} massages`,
+    price: formatUsd(packageSize * rate.dollars - packageDiscount),
+  }));
 
 export function structuredData(siteUrl: string, logoUrl: string) {
   return {
