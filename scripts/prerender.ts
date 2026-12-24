@@ -1,4 +1,4 @@
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -7,6 +7,7 @@ interface RenderedPage {
   id: string;
   file: string;
   title: string;
+  description: string;
   canonicalUrl: string;
   structuredData?: object;
   html: string;
@@ -39,10 +40,16 @@ const { renderPages, renderRedirects } = (await import(
   renderRedirects: () => RenderedRedirect[];
 };
 
-for (const page of renderPages()) {
+const pages = renderPages();
+for (const page of pages) {
   const head = [
     `<title>${escapeHtml(page.title)}</title>`,
     `<link rel="canonical" href="${escapeHtml(page.canonicalUrl)}" />`,
+    `<meta name="description" content="${escapeHtml(page.description)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:title" content="${escapeHtml(page.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
+    `<meta property="og:url" content="${escapeHtml(page.canonicalUrl)}" />`,
   ];
   if (page.structuredData) {
     // Escaping "<" keeps the JSON from closing the script tag early.
@@ -84,6 +91,16 @@ for (const r of renderRedirects()) {
 if (process.env.CF_PAGES) {
   await writeFile(join(distDir, "_headers"), "/*\n  X-Robots-Tag: noindex\n");
   console.log("wrote _headers (noindex) for Cloudflare Pages preview");
+} else {
+  const urls = pages.map((page) => `  <url><loc>${escapeHtml(page.canonicalUrl)}</loc></url>`);
+  await writeFile(
+    join(distDir, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+  );
+  const siteHome = pages.find((page) => page.file === "index.html");
+  if (!siteHome) throw new Error("Cannot publish sitemap without a homepage");
+  const sitemapUrl = new URL("sitemap.xml", siteHome.canonicalUrl);
+  await appendFile(join(distDir, "robots.txt"), `\nSitemap: ${sitemapUrl.href}\n`);
 }
 
 await rm(ssrDir, { recursive: true, force: true });

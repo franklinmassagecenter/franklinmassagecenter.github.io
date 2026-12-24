@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import logoUrl from "../assets/logo.svg";
 import { business, formatTime, hours, mapsUrl, smsHref, telHref } from "../data/business.ts";
 import {
@@ -30,11 +30,15 @@ interface LayoutProps {
 
 export function Layout({ currentPath, children }: LayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      if (menu.current?.contains(document.activeElement)) menuToggle.current?.focus();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -53,6 +57,7 @@ export function Layout({ currentPath, children }: LayoutProps) {
           </a>
 
           <button
+            ref={menuToggle}
             type="button"
             className="site-header__toggle"
             aria-expanded={menuOpen}
@@ -63,7 +68,7 @@ export function Layout({ currentPath, children }: LayoutProps) {
             <span>Menu</span>
           </button>
 
-          <nav id="site-nav" className="site-nav" data-open={menuOpen} aria-label="Main">
+          <nav ref={menu} id="site-nav" className="site-nav" data-open={menuOpen} aria-label="Main">
             <ul>
               {navItems.map((item) => (
                 <li key={item.href}>

@@ -16,8 +16,10 @@ describe("Layout", () => {
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(nav.dataset.open).toBe("true");
 
+    screen.getByRole("link", { name: /^Home$/ }).focus();
     fireEvent.keyDown(document, { key: "Escape" });
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(toggle);
   });
 
   it("marks only the current page's nav link", () => {

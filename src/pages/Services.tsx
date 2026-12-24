@@ -15,6 +15,9 @@ export function Services() {
       <div className="services-layout">
         <nav className="services-layout__nav" aria-labelledby="services-nav-heading">
           <h2 id="services-nav-heading">On this page</h2>
+          <a className="btn btn--secondary services-prices-link" href="#prices">
+            Prices &amp; packages
+          </a>
           <ul className="term-list services-jump">
             {visibleServices.map((s) => (
               <li key={s.therapy}>
@@ -22,9 +25,6 @@ export function Services() {
               </li>
             ))}
           </ul>
-          <a className="btn btn--secondary services-prices-link" href="#prices">
-            Prices &amp; packages
-          </a>
         </nav>
 
         <div>

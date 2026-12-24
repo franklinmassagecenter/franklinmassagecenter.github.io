@@ -24,6 +24,7 @@ export interface RenderedPage {
   id: string;
   file: string;
   title: string;
+  description: string;
   canonicalUrl: string;
   /** JSON-LD for the page, if any. */
   structuredData?: object;
@@ -35,6 +36,7 @@ export function renderPages(): RenderedPage[] {
     id: page.id,
     file: outputFile(page),
     title: page.title,
+    description: page.description,
     canonicalUrl: canonicalUrl(page),
     structuredData:
       page.path === "/" ? structuredData(`${SITE_URL}/`, SITE_URL + logoUrl) : undefined,

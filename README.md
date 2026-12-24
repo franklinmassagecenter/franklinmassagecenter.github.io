@@ -27,7 +27,7 @@ debug session ends:
 
 ## Layout
 
-- `src/routes.ts`: page registry (URL and title). Add new pages here.
+- `src/routes.ts`: page registry (URL, title, and search/share description). Add new pages here.
 - `src/pages/`: one component per page, with page-specific CSS next to it.
 - `src/components/`: shared layout (header, mobile menu, footer, call/text bar) and page shell.
 - `src/data/`: business details (phone, address, hours, prices), therapists, therapies and
@@ -38,7 +38,8 @@ debug session ends:
 - `src/assets/logo.svg`: the vector swoosh logo.
 - `public/`: files copied as-is (`CNAME`, `robots.txt`, images, the intake PDF).
 - `scripts/prerender.ts`: writes `dist/<page>.html` for each route, plus JSON-LD business data on
-  the home page.
+  the home page. Production builds generate `sitemap.xml` from the canonical routes and advertise
+  it in `robots.txt`; preview builds don't publish a sitemap.
 
 ## URLs
 

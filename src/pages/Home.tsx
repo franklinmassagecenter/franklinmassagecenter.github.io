@@ -115,9 +115,14 @@ export function Home() {
           <div>
             <h2 id="pricing-heading">Services &amp; pricing</h2>
             <p className="lead">Sessions run from 30 minutes to 2 hours.</p>
-            <a className="btn btn--secondary" href="/services">
-              See all services
-            </a>
+            <div className="btn-row">
+              <a className="btn btn--secondary" href="/services">
+                See all services
+              </a>
+              <a className="btn btn--secondary" href="/services#prices">
+                View prices &amp; packages
+              </a>
+            </div>
           </div>
           <ul className="price-list card">
             {prices.map((p) => (
