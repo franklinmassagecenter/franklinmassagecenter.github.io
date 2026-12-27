@@ -144,7 +144,7 @@ export const therapists: Therapist[] = [
     ],
   },
   {
-    name: "Tiffany Gerald",
+    name: "Tiffany Geralds",
     bio: [
       "Hi, I'm Tiffany! I graduated from the Nashville School of Massage Therapy in 2025 and am passionate about helping clients feel their best through personalized massage care. I offer deep tissue, sports, prenatal, and relaxation massage, tailoring each session to your needs and comfort level.",
       "With nine years of experience teaching Barre fitness, I bring a strong appreciation for movement, strength, and the mind-body connection to my practice. My approach focuses on easing muscle tension, supporting recovery, and encouraging overall wellness.",
