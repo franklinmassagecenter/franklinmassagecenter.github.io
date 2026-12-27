@@ -1,33 +1,55 @@
-.partners-intro {
-  text-indent: 20px;
-  padding: 0 15px 20px 15px;
+.partners {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
 }
+
 .partner {
-  padding: 30px 50px;
-  background-color: white;
-  border-radius: 10px;
-  margin-bottom: 25px;
-  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.05);
-  display: flex;
-  align-items: center;
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
-.partner:last-of-type {
-  border: none !important;
-  margin-bottom: 0px;
+
+.partner:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
-.partnerLogo {
-  height: 120px;
-  width: 120px;
-  background-size: contain;
-  background-position: center center;
-  background-repeat: no-repeat;
-  border-radius: 10px;
+
+.partner__logo {
+  height: 9rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
 }
-.partnerLink {
-  line-height: 30px;
-  font-size: 23px;
-  margin-left: 50px;
+
+.partner__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-.partnerLink a {
-  color: #444;
+
+.partner a {
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+/* Makes the whole card clickable. */
+.partner a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.partner a:hover {
+  color: var(--color-blue);
 }

@@ -1,0 +1,47 @@
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(var(--space-6), 2rem + 3vw, var(--space-8));
+  background:
+    radial-gradient(60rem 20rem at 100% 0%, rgb(0 85 165 / 0.1), transparent 70%),
+    radial-gradient(40rem 16rem at 0% 100%, rgb(233 109 31 / 0.1), transparent 70%),
+    var(--color-mist);
+}
+
+.page-hero .lead {
+  max-width: 40rem;
+  margin-top: var(--space-3);
+}
+
+.page-body {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: clamp(var(--space-6), 1.5rem + 3vw, var(--space-8));
+}
+
+.page-body__content {
+  min-width: 0;
+}
+
+.page-body__aside {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+@media (min-width: 60rem) {
+  .page-body--sidebar {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--space-7);
+  }
+}
+
+.book-card h2 {
+  font-size: var(--step-2);
+  margin-bottom: var(--space-2);
+}
+
+.book-card p {
+  color: var(--color-muted);
+  margin-bottom: var(--space-4);
+}

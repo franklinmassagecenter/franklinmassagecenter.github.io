@@ -32,28 +32,23 @@ const partners = [
 
 export function Partners() {
   return (
-    <InteriorPage heading="Partners" postId={161}>
-      <p className="partners-intro">
-        We are truly blessed to work so closely with some of the best businesses in our area!
-        Whether you are looking for a new body, a new hair-do, or just a new pair of shoes, these
-        are the places to go!
-      </p>
-      {partners.map((partner) => (
-        <div key={partner.name} className="partner">
-          <div
-            className="partnerLogo"
-            style={{
-              backgroundImage: `url(/images/${partner.logo})`,
-              backgroundColor: partner.logoBackground,
-            }}
-          />
-          <div className="partnerLink">
+    <InteriorPage
+      heading="Partners"
+      intro="We are truly blessed to work so closely with some of the best businesses in our area! Whether you are looking for a new body, a new hair-do, or just a new pair of shoes, these are the places to go!"
+    >
+      <ul className="partners">
+        {partners.map((partner) => (
+          <li key={partner.name} className="card partner">
+            <div className="partner__logo" style={{ backgroundColor: partner.logoBackground }}>
+              <img src={`/images/${partner.logo}`} alt="" loading="lazy" />
+            </div>
             <a target="_blank" rel="noopener noreferrer" href={partner.url}>
               {partner.name}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          </div>
-        </div>
-      ))}
+          </li>
+        ))}
+      </ul>
     </InteriorPage>
   );
 }

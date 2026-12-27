@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { THERAPIES, sortForDisplay, therapistNamesFor, type Therapist } from "./therapists.ts";
+import {
+  THERAPIES,
+  sortForDisplay,
+  therapistId,
+  therapistNamesFor,
+  therapists,
+  type Therapist,
+} from "./therapists.ts";
 
 const make = (name: string, ...therapies: Therapist["therapies"]): Therapist => ({
   name,
@@ -22,5 +29,14 @@ describe("therapistNamesFor", () => {
       make("Bob", THERAPIES.Deep),
     ];
     expect(therapistNamesFor(THERAPIES.TMJ, list)).toEqual(["Amy", "Zoe"]);
+  });
+});
+
+describe("therapistId", () => {
+  it("gives every therapist a unique URL-safe id", () => {
+    const ids = therapists.map((t) => therapistId(t.name));
+    expect(new Set(ids).size).toBe(therapists.length);
+    expect(therapistId("Robin Barbee")).toBe("robin-barbee");
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 });
