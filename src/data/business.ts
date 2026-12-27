@@ -23,12 +23,12 @@ export const mapsEmbedUrl = `https://maps.google.com/maps?${business.mapsQuery}&
 /** Opening hours in 24-hour `HH:MM`, as schema.org expects. */
 export const hours = [
   { day: "Monday", opens: "10:00", closes: "18:00" },
-  { day: "Tuesday", opens: "09:00", closes: "17:00" },
+  { day: "Tuesday", opens: "09:00", closes: "18:00" },
   { day: "Wednesday", opens: "09:00", closes: "16:00" },
-  { day: "Thursday", opens: "09:00", closes: "20:00" },
-  { day: "Friday", opens: "09:00", closes: "17:00" },
-  { day: "Saturday", opens: "10:00", closes: "16:00" },
-  { day: "Sunday", opens: "10:00", closes: "16:00" },
+  { day: "Thursday", opens: "09:00", closes: "16:00" },
+  { day: "Friday", opens: "09:00", closes: "18:00" },
+  { day: "Saturday", opens: "10:00", closes: "18:00" },
+  { day: "Sunday", opens: "10:00", closes: "18:00" },
 ] as const;
 
 /** Formats `HH:MM` as e.g. "9am" or "5:30pm". */
