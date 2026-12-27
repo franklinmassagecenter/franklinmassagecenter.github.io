@@ -87,20 +87,14 @@ for (const r of renderRedirects()) {
   console.log(`wrote redirect ${r.file} -> ${r.to}`);
 }
 
-// Cloudflare Pages (used only for review previews) sets CF_PAGES; keep those copies out of search results.
-if (process.env.CF_PAGES) {
-  await writeFile(join(distDir, "_headers"), "/*\n  X-Robots-Tag: noindex\n");
-  console.log("wrote _headers (noindex) for Cloudflare Pages preview");
-} else {
-  const urls = pages.map((page) => `  <url><loc>${escapeHtml(page.canonicalUrl)}</loc></url>`);
-  await writeFile(
-    join(distDir, "sitemap.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
-  );
-  const siteHome = pages.find((page) => page.file === "index.html");
-  if (!siteHome) throw new Error("Cannot publish sitemap without a homepage");
-  const sitemapUrl = new URL("sitemap.xml", siteHome.canonicalUrl);
-  await appendFile(join(distDir, "robots.txt"), `\nSitemap: ${sitemapUrl.href}\n`);
-}
+const urls = pages.map((page) => `  <url><loc>${escapeHtml(page.canonicalUrl)}</loc></url>`);
+await writeFile(
+  join(distDir, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+);
+const siteHome = pages.find((page) => page.file === "index.html");
+if (!siteHome) throw new Error("Cannot publish sitemap without a homepage");
+const sitemapUrl = new URL("sitemap.xml", siteHome.canonicalUrl);
+await appendFile(join(distDir, "robots.txt"), `\nSitemap: ${sitemapUrl.href}\n`);
 
 await rm(ssrDir, { recursive: true, force: true });

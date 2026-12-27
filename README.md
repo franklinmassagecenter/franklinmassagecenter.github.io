@@ -38,8 +38,8 @@ debug session ends:
 - `src/assets/logo.svg`: the vector swoosh logo.
 - `public/`: files copied as-is (`CNAME`, `robots.txt`, images, the intake PDF).
 - `scripts/prerender.ts`: writes `dist/<page>.html` for each route, plus JSON-LD business data on
-  the home page. Production builds generate `sitemap.xml` from the canonical routes and advertise
-  it in `robots.txt`; preview builds don't publish a sitemap.
+  the home page. It also generates `sitemap.xml` from the canonical routes and advertises it
+  in `robots.txt`.
 
 ## URLs
 
@@ -55,14 +55,3 @@ link and an instant meta refresh, since GitHub Pages can't send real 301s. For e
 
 `.github/workflows/deploy.yml` builds, tests and deploys `main` to GitHub Pages. The repository's
 **Settings → Pages → Source** must be set to **GitHub Actions**.
-
-## Review previews
-
-Cloudflare Pages builds every branch and pull request so reviewers can open changes on their own
-devices. Production stays on GitHub Pages; Cloudflare is used only for previews.
-
-- Each PR gets a preview link, posted on the PR by the Cloudflare bot.
-- Each branch also gets a stable link, `https://<branch>.<project>.pages.dev`, that always shows the
-  branch's latest push. This is useful for a long-running redesign branch.
-- Preview builds send `X-Robots-Tag: noindex` (written by `scripts/prerender.ts` when `CF_PAGES` is
-  set), and canonical tags point at franklinmassagecenter.com, so previews stay out of search results.
