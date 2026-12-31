@@ -156,6 +156,7 @@ export const therapists: Therapist[] = [
       THERAPIES.Cupping,
       THERAPIES.Deep,
       THERAPIES.Sports,
+      THERAPIES.Swedish,
     ],
   },
   {
@@ -165,7 +166,13 @@ export const therapists: Therapist[] = [
       "I tailor each massage to your goals and comfort level. Whether you're looking to ease muscle tension, move more comfortably, or take time to unwind, we'll talk about what you'd like to focus on and adjust the session based on how you feel.",
       "My goal is to provide a welcoming environment where you feel comfortable asking questions, sharing feedback, and taking time to care for yourself.",
     ],
-    therapies: [THERAPIES.Lymphatic, THERAPIES.Cupping, THERAPIES.Deep, THERAPIES.Sports],
+    therapies: [
+      THERAPIES.Lymphatic,
+      THERAPIES.Cupping,
+      THERAPIES.Deep,
+      THERAPIES.Sports,
+      THERAPIES.Swedish,
+    ],
   },
   {
     name: "Jazmine Smith",
@@ -173,7 +180,13 @@ export const therapists: Therapist[] = [
       "Hi, I'm Jazmine! I graduated from Mind Body Institute in 2024 and specialize in deep tissue massage, prenatal massage, and cupping therapy. My approach focuses on your individual needs, comfort, and wellness goals, with each session tailored to help relieve muscle tension, encourage relaxation, and support overall well-being.",
       "I strive to create a warm, welcoming environment where you feel comfortable and cared for. Whether you're seeking targeted tension relief, support during pregnancy, or time to recharge, my goal is to help you leave feeling renewed.",
     ],
-    therapies: [THERAPIES.Prenatal, THERAPIES.Cupping, THERAPIES.Deep, THERAPIES.Sports],
+    therapies: [
+      THERAPIES.Prenatal,
+      THERAPIES.Cupping,
+      THERAPIES.Deep,
+      THERAPIES.Sports,
+      THERAPIES.Swedish,
+    ],
   },
 ];
 
